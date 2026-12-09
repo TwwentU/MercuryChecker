@@ -1,0 +1,130 @@
+<Window x:Class="PcChecker.Views.SplashWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MercuryChecker"
+        Width="580"
+        Height="340"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="True"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+
+    <Grid x:Name="Root" Margin="24" Opacity="0">
+        <Border CornerRadius="20" BorderThickness="1" BorderBrush="{StaticResource PanelBorderBrush}">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#FFFFFFFF" Offset="0" />
+                    <GradientStop Color="#FFF8FAFD" Offset="0.6" />
+                    <GradientStop Color="#FFF4F7FB" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Background>
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="24" ShadowDepth="2" Opacity="0.22" Color="#FF000000" />
+            </Border.Effect>
+
+            <Grid ClipToBounds="True">
+                <Grid Margin="36,32,36,26">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal">
+                        <Grid x:Name="LogoHost" Width="96" Height="96" RenderTransformOrigin="0.5,0.5">
+                            <Grid.RenderTransform>
+                                <ScaleTransform x:Name="LogoScale" ScaleX="0.82" ScaleY="0.82" />
+                            </Grid.RenderTransform>
+
+                            <Ellipse Fill="#2E2563EB">
+                                <Ellipse.Effect>
+                                    <DropShadowEffect BlurRadius="18" ShadowDepth="0" Opacity="0.4" Color="#FF2563EB" />
+                                </Ellipse.Effect>
+                            </Ellipse>
+
+                            <Image x:Name="LogoImage" Width="88" Height="88" Stretch="Uniform" />
+
+                            <Border x:Name="LogoFallback"
+                                    Width="96"
+                                    Height="96"
+                                    CornerRadius="24"
+                                    Background="{StaticResource AccentGradientBrush}"
+                                    Visibility="Collapsed">
+                                <TextBlock Text="M"
+                                           FontSize="40"
+                                           FontWeight="Bold"
+                                           Foreground="#FFFFFFFF"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" />
+                            </Border>
+                        </Grid>
+
+                        <StackPanel Margin="20,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="MercuryChecker"
+                                       FontSize="27"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource TextBrush}" />
+                            <TextBlock Text="Проверка компьютера на читы"
+                                       Margin="0,6,0,0"
+                                       FontSize="12.5"
+                                       Foreground="{StaticResource MutedTextBrush}" />
+                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                <Border Style="{StaticResource PillStyle}" Margin="0,0,8,0">
+                                    <TextBlock Text="GTA 5 RP" FontSize="10" Foreground="{StaticResource AccentBrush}" />
+                                </Border>
+                                <Border Style="{StaticResource PillStyle}">
+                                    <TextBlock Text="Majestic" FontSize="10" Foreground="{StaticResource AccentCyanBrush}" />
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" VerticalAlignment="Bottom" Margin="0,22,0,0">
+                        <TextBlock x:Name="SplashStatusText"
+                                   Text="Запуск..."
+                                   FontSize="11.5"
+                                   Foreground="{StaticResource FaintTextBrush}" />
+
+                        <Border Height="4"
+                                Margin="0,10,0,0"
+                                CornerRadius="2"
+                                Background="{StaticResource TrackBrush}"
+                                ClipToBounds="True">
+                            <Border x:Name="ProgressFill"
+                                    Width="190"
+                                    Height="4"
+                                    HorizontalAlignment="Left"
+                                    CornerRadius="2">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#002563EB" Offset="0" />
+                                        <GradientStop Color="#FF2563EB" Offset="0.45" />
+                                        <GradientStop Color="#FF3B82F6" Offset="0.72" />
+                                        <GradientStop Color="#003B82F6" Offset="1" />
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <Border.RenderTransform>
+                                    <TranslateTransform x:Name="ProgressShift" X="-210" />
+                                </Border.RenderTransform>
+                            </Border>
+                        </Border>
+                    </StackPanel>
+
+                    <Grid Grid.Row="2" Margin="0,16,0,0">
+                        <TextBlock Text="technology0846 · Discord"
+                                   FontSize="10.5"
+                                   Foreground="{StaticResource FaintTextBrush}" />
+                        <TextBlock Text="данные не покидают компьютер"
+                                   HorizontalAlignment="Right"
+                                   FontSize="10.5"
+                                   Foreground="{StaticResource FaintTextBrush}" />
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

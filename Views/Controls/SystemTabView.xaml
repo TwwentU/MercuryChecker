@@ -1,0 +1,147 @@
+<UserControl x:Class="PcChecker.Views.Controls.SystemTabView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="520"
+             d:DesignWidth="900">
+
+    <Border Style="{StaticResource CardStyle}" Margin="0" Padding="16,14">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="220" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            Background="{StaticResource FieldBrush}"
+                            BorderBrush="{StaticResource FieldBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="10,5">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="&#xE721;"
+                                       FontFamily="Segoe MDL2 Assets"
+                                       FontSize="12"
+                                       Foreground="{StaticResource MutedTextBrush}"
+                                       VerticalAlignment="Center" />
+                            <Grid Grid.Column="1" Margin="9,0,0,0">
+                                <TextBox x:Name="SystemSearchBox"
+                                         Style="{StaticResource SearchTextBoxStyle}"
+                                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="Поиск по железу, Windows, USB, программам"
+                                           FontSize="12"
+                                           IsHitTestVisible="False"
+                                           VerticalAlignment="Center"
+                                           Foreground="{StaticResource MutedTextBrush}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Text, ElementName=SystemSearchBox}" Value="">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <Button Grid.Column="1"
+                            Command="{Binding RefreshCommand}"
+                            Margin="10,0,0,0"
+                            ToolTip="Обновить сведения о системе">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE72C;" FontFamily="Segoe MDL2 Assets" FontSize="12" VerticalAlignment="Center" />
+                            <TextBlock Text="Обновить" Margin="8,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+
+            <DataGrid x:Name="SystemGrid"
+                      Grid.Row="1"
+                      Style="{StaticResource DataGridStyle}"
+                      ItemsSource="{Binding View}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Раздел" Binding="{Binding Section}" Width="200" />
+                    <DataGridTextColumn Header="Параметр" Binding="{Binding Name}" Width="220" />
+                    <DataGridTextColumn Header="Значение" Binding="{Binding Value}" Width="*" />
+                    <DataGridTextColumn Header="Метка" Binding="{Binding StatusText}" Width="100" />
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <TextBlock Grid.Row="2"
+                       Text="{Binding CountText}"
+                       Margin="2,8,0,0"
+                       FontSize="11.5"
+                       Foreground="{StaticResource MutedTextBrush}" />
+        </Grid>
+
+        <Border Grid.Row="1" Height="1" Background="{StaticResource PanelBorderBrush}" Margin="0,14" />
+
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0"
+                           Text="{Binding SteamSummary}"
+                           FontSize="12"
+                           VerticalAlignment="Center"
+                           Foreground="{StaticResource MutedTextBrush}" />
+
+                <Button Grid.Column="1"
+                        Command="{Binding OpenSteamProfileCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE8A7;" FontFamily="Segoe MDL2 Assets" FontSize="12" VerticalAlignment="Center" />
+                        <TextBlock Text="Открыть профиль Steam" Margin="8,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <DataGrid x:Name="SteamAccountsGrid"
+                      Grid.Row="1"
+                      Style="{StaticResource DataGridStyle}"
+                      ItemsSource="{Binding SteamAccounts}"
+                      SelectedItem="{Binding SelectedAccount, Mode=TwoWay}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Ник" Binding="{Binding PersonaName}" Width="220" />
+                    <DataGridTextColumn Header="Логин" Binding="{Binding AccountName}" Width="180" />
+                    <DataGridTextColumn Header="SteamID64" Binding="{Binding SteamId}" Width="200" />
+                    <DataGridTextColumn Header="Последний вход" Binding="{Binding LastLoginText}" Width="150" />
+                    <DataGridTextColumn Header="Автовход" Binding="{Binding AutoLoginText}" Width="100" />
+                    <DataGridTextColumn Header="Запомнен пароль" Binding="{Binding RememberText}" Width="*" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+        </Grid>
+    </Border>
+</UserControl>
